@@ -1,0 +1,8 @@
+bin/
+obj/
+.vs/
+.idea/
+BenchmarkDotNet.Artifacts/
+*.user
+*.suo
+*.csv

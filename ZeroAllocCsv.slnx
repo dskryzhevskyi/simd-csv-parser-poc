@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/ZeroAllocCsv.Core/ZeroAllocCsv.Core.csproj" />
+  </Folder>
+  <Folder Name="/benchmarks/">
+    <Project Path="benchmarks/ZeroAllocCsv.Benchmarks/ZeroAllocCsv.Benchmarks.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/ZeroAllocCsv.Tests/ZeroAllocCsv.Tests.csproj" />
+  </Folder>
+</Solution>
