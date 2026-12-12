@@ -1,5 +1,12 @@
 # High-Throughput Zero-Allocation CSV Parsing in .NET
 
+[![CI](https://github.com/dskryzhevskyi/simd-csv-parser-poc/actions/workflows/ci.yml/badge.svg)](https://github.com/dskryzhevskyi/simd-csv-parser-poc/actions/workflows/ci.yml)
+![.NET 11](https://img.shields.io/badge/.NET-11.0-512BD4?logo=dotnet&logoColor=white)
+![SIMD](https://img.shields.io/badge/SIMD-Vector128%20%2F%20SWAR-0EA5E9)
+![Zero-Allocation](https://img.shields.io/badge/Allocations-Zero--Alloc%20Hot%20Path-16A34A)
+![Benchmarks](https://img.shields.io/badge/Benchmarks-BenchmarkDotNet-D97706)
+![License: MIT](https://img.shields.io/badge/License-MIT-0F766E.svg)
+
 A Proof of Concept (POC) built on .NET 11 for fixed-schema CSV parsing, filtering, and aggregation across five stages: from `string.Split` + LINQ to zero-allocation `Span<byte>`, SWAR, 128-bit SIMD with a branchless perfect hash table, and cache-line-aligned parallel workers.
 
 ---
@@ -78,6 +85,9 @@ Memory: 39.69 GB Total, 25.01 GB Available
 
 ```text
 zero-alloc-csv-simd/
+├── .github/
+│   └── workflows/
+│       └── ci.yml
 ├── benchmarks/
 │   └── ZeroAllocCsv.Benchmarks/
 │       ├── CatalogParsingBenchmarks.cs
@@ -129,8 +139,7 @@ dotnet run --project benchmarks/ZeroAllocCsv.Benchmarks -c Release
 ## Scope & Trade-Offs
 
 Fixed-schema POC rather than a general RFC 4180 CSV parser:
-* Assumes UTF-8 without BOM, `;` delimiter, no quoted fields with embedded `;` or `
-`, and SKU length up to 16 ASCII bytes (checked with a guard exception).
+* Assumes UTF-8 without BOM, `;` delimiter, no quoted fields with embedded `;` or `\n`, and SKU length up to 16 ASCII bytes (checked with a guard exception).
 * Fits internal feeds, catalog syncs, and pricing pipelines where the schema is fixed and low latency or zero GC overhead matters.
 
 ---
